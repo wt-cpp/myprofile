@@ -20,14 +20,6 @@ themeButton.addEventListener("click", () => {
   } catch { /* The current page still follows the selected theme. */ }
 });
 
-const dialog = document.querySelector("dialog");
-const details = document.querySelector("#details");
-details.hidden = false;
-details.addEventListener("click", () => dialog.showModal());
-dialog.addEventListener("click", event => {
-  if (event.target === dialog) dialog.close();
-});
-
 const navLinks = [...document.querySelectorAll("nav a")];
 const sections = navLinks.map(link => document.querySelector(link.hash));
 function highlightSection() {

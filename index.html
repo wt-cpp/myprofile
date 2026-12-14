@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>wt-cpp | Engineering Student at Republic Polytechnic</title>
-  <meta name="description" content="I'm wt-cpp, a Year 3 engineering student at Republic Polytechnic. Explore my automatic ginseng slice sorter and play my browser game, Snake.">
+  <title>wt | Engineering Student at Republic Polytechnic</title>
+  <meta name="description" content="I'm wt, a Year 3 engineering student at Republic Polytechnic. Explore my automatic ginseng slice sorter and play my browser game, Snake.">
   <link rel="icon" href="assets/mark.svg">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
@@ -25,7 +25,7 @@
 
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="assets/mark.svg" width="33" height="37" alt="">wt-cpp</a>
+      <a class="brand" href="#top"><img src="assets/mark.svg" width="33" height="37" alt="">wt</a>
       <nav aria-label="Profile">
         <a href="#about" aria-current="location">About</a>
         <a href="#projects">Projects</a>
@@ -42,17 +42,13 @@
       <div class="wrap hero">
         <div class="intro">
           <p class="eyebrow"><span></span>Engineering student</p>
-          <h1 id="intro">Hi, I’m <em>wt-cpp</em>.</h1>
+          <h1 id="intro">Hi, I’m <em>wt</em>.</h1>
           <p class="bio">I’m a Year 3 student pursuing a Diploma in Engineering at <strong>Republic Polytechnic’s</strong> School of Engineering. My projects range from sorting ginseng slices by grade to coding a game of Snake.</p>
           <div class="actions">
             <a class="button primary" href="#projects">View projects <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="button" href="https://github.com/wt-cpp" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub <svg class="small" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
-        <figure>
-          <img src="assets/sorter.webp" width="1536" height="1024" alt="Concept illustration of a conveyor carrying ginseng slices through a grading station to separate bins." fetchpriority="high">
-          <figcaption><span>Fig. 01</span> Ginseng sorter concept</figcaption>
-        </figure>
       </div>
     </section>
 
@@ -60,27 +56,20 @@
       <h2 id="work">Projects</h2>
       <div class="cards">
         <article>
-          <div class="cover">
-            <img src="assets/ginseng.webp" width="1300" height="520" alt="Illustration of ginseng slices moving along a conveyor">
-            <span class="label"><svg aria-hidden="true"><use href="#cap"/></svg>Final year project</span>
-          </div>
           <div class="copy">
+            <span class="label"><svg aria-hidden="true"><use href="#cap"/></svg>Final year project</span>
             <h3>Automatic Ginseng Sorter</h3>
-            <p>My final-year project focuses on automatically sorting ginseng slices by grade.</p>
-            <button class="link" id="details" aria-haspopup="dialog" hidden>View project <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <p>For my final-year project, I’m working on a machine that sorts ginseng slices by grade. The goal is to reduce the time spent separating slices by hand.</p>
           </div>
         </article>
         <article>
-          <div class="cover">
-            <img src="assets/snake.svg" width="600" height="240" alt="A green pixel snake approaching a red apple on a dark grid">
-            <span class="label"><svg aria-hidden="true"><use href="#code"/></svg>Personal project</span>
-          </div>
           <div class="copy">
+            <span class="label"><svg aria-hidden="true"><use href="#code"/></svg>Personal project</span>
             <h3>Snake</h3>
             <p>I built a browser version of Snake with JavaScript and HTML Canvas. Each apple adds to your score and makes the snake longer.</p>
             <div class="links">
-              <a class="link" href="snake.html">Play Snake <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a class="link source" href="https://github.com/wt-cpp/apple" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>Source code</a>
+              <a class="link" href="https://wt-cpp.github.io/snake/" target="_blank" rel="noopener">Play Snake <svg aria-hidden="true"><use href="#external"/></svg></a>
+              <a class="link source" href="https://github.com/wt-cpp/snake" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>Source code</a>
             </div>
           </div>
         </article>
@@ -102,21 +91,9 @@
 
   <footer>
     <div class="wrap">
-      <a href="https://github.com/wt-cpp"><svg aria-hidden="true"><use href="#github"/></svg>wt-cpp</a>
+      <a href="https://github.com/wt-cpp"><svg aria-hidden="true"><use href="#github"/></svg>wt</a>
       <a href="#top">Back to top <svg class="up" aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
   </footer>
-
-  <dialog aria-labelledby="sorter-title">
-    <form method="dialog"><button aria-label="Close project" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></form>
-    <div class="drawing"><img src="assets/sorter.webp" width="1536" height="1024" alt="Illustrated sorter concept"></div>
-    <div class="copy">
-      <p class="eyebrow">Final year project</p>
-      <h3 id="sorter-title">Automatic Ginseng Sorter</h3>
-      <p>The aim of my project is to separate ginseng slices by grade without someone having to sort each slice by hand.</p>
-      <p>In this concept, a conveyor carries each slice through an inspection station. The sorter then directs the slice into the bin for its grade.</p>
-      <small>The sorter images are AI-generated illustrations of a possible design.</small>
-    </div>
-  </dialog>
 </body>
 </html>

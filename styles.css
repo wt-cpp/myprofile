@@ -32,7 +32,7 @@
   --grid: #8cf4e016;
 }
 * { box-sizing: border-box }
-body, h1, h2, h3, p, figure { margin: 0 }
+body, h1, h2, h3, p { margin: 0 }
 body { background: var(--bg); color: var(--ink) }
 img { display: block; max-width: 100%; height: auto }
 svg { width: 1.25rem; height: 1.25rem; stroke: currentColor; fill: none; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none }
@@ -59,7 +59,7 @@ nav { gap: clamp(22px, 3.1vw, 46px); font-weight: 600; font-size: .98rem }
 nav a { padding: 9px 0; position: relative }
 nav a[aria-current], nav a:hover, footer a:hover, .source:hover { color: var(--teal) }
 nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 1px; height: 2px; background: var(--accent) }
-.theme, form button {
+.theme {
   display: grid;
   place-items: center;
   border: 1px solid var(--line);
@@ -68,45 +68,37 @@ nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 1px;
   height: 40px;
   background: var(--bg);
 }
-.theme:hover, form button:hover { background: var(--soft) }
+.theme:hover { background: var(--soft) }
 #about {
-  background: linear-gradient(103deg, var(--bg) 18%, var(--sky) 94%);
+  background: radial-gradient(ellipse, var(--bg), var(--sky));
   position: relative;
   isolation: isolate;
   border-bottom: 1px solid var(--line);
 }
-#about::before, .drawing {
+#about::before {
   background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 36px 36px;
   background-position: center;
-}
-#about::before {
   content: "";
   position: absolute;
   inset: 0;
-  mask-image: linear-gradient(to right, transparent 24%, #000 73%);
+  mask-image: radial-gradient(ellipse, transparent 18%, #000 98%);
   z-index: -1;
 }
-.hero {
-  display: grid;
-  grid-template-columns: 47% 49%;
-  justify-content: space-between;
-  align-items: center;
-  padding-block: clamp(56px, 5.1vw, 80px);
-}
-.eyebrow, figcaption, .year {
+.hero { text-align: center; padding-block: clamp(56px, 5.1vw, 80px) }
+.eyebrow, .year {
   font: 600 .8rem/1.4 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--teal);
 }
-.eyebrow { display: flex; align-items: center; gap: 13px }
-.eyebrow span { background: var(--accent); height: 2px; width: 32px }
+.eyebrow { display: flex; justify-content: center; align-items: center; gap: 13px }
+.eyebrow span, .eyebrow::after { content: ""; background: var(--accent); height: 2px; width: 32px }
 h1 { font-size: clamp(3rem, 5.55vw, 4.8rem); line-height: 1.1; letter-spacing: -.035em; word-spacing: .035em; margin-block: 19px 22px; font-weight: 750 }
 h1 em { color: var(--teal); font-style: normal }
-.bio { max-width: 26em; font-size: clamp(1.06rem, 1.42vw, 1.22rem); line-height: 1.68; color: var(--text); letter-spacing: -.012em }
+.bio { max-width: 36em; margin-inline: auto; text-wrap: balance; font-size: clamp(1.06rem, 1.42vw, 1.22rem); line-height: 1.68; color: var(--text); letter-spacing: -.012em }
 strong { color: var(--ink); font-weight: 650 }
-.actions { margin-top: 32px; gap: 14px }
+.actions { justify-content: center; margin-top: 32px; gap: 14px }
 .button {
   justify-content: center;
   background: var(--bg);
@@ -123,55 +115,24 @@ strong { color: var(--ink); font-weight: 650 }
 .down { transform: rotate(90deg) }
 .up { transform: rotate(-90deg) }
 .small { width: 16px; height: 16px }
-figure { position: relative }
-figure img { width: 100%; filter: drop-shadow(0 17px 12px #10343426) }
-figure::before, figure::after {
-  content: "";
-  position: absolute;
-  width: 13px;
-  height: 13px;
-  background: linear-gradient(var(--accent), var(--accent)) center / 100% 1px no-repeat,
-              linear-gradient(var(--accent), var(--accent)) center / 1px 100% no-repeat;
-  opacity: .7;
-}
-figure::before { top: 4%; right: 6% }
-figure::after { bottom: 21%; left: 3% }
-figcaption {
-  position: absolute;
-  left: 3%;
-  bottom: 0;
-  font-size: clamp(.62rem,.82vw,.72rem);
-  color: var(--text);
-  letter-spacing: .055em;
-  font-weight: 500;
-}
-figcaption span { font-weight: 700; color: var(--teal) }
-figcaption span::after { content: ""; display: inline-block; width: 26px; height: 1px; background: var(--accent); vertical-align: middle; margin: 0 5px 2px 10px }
 .block { padding-top: clamp(42px,4vw,64px) }
 h2 { font-size: clamp(2rem, 2.8vw, 2.45rem); line-height: 1.15; letter-spacing: -.05em; margin-bottom: 26px; display: flex; align-items: center; gap: 16px }
 h2::before { content: ""; transform: skew(-20deg); border-inline: 4px solid var(--accent); width: 5px; height: .68em; margin-left: 5px }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
-article, .school, dialog { background: var(--bg); border: 1px solid var(--line); border-radius: 17px; overflow: hidden }
+article, .school { background: var(--bg); border: 1px solid var(--line); border-radius: 17px; overflow: hidden }
 article { display: flex; flex-direction: column; box-shadow: 0 4px 18px #132b3806 }
-.cover { position: relative; background: #142333 }
-.cover img { width: 100%; aspect-ratio: 2.5; object-fit: cover }
 .label {
-  gap: 7px;
-  position: absolute;
-  left: 18px;
-  top: 17px;
-  padding: 6px 12px;
-  color: #122333;
-  background: #fffffff5;
-  border-radius: 6px;
-  font-size: .8rem;
+  gap: 8px;
+  margin-bottom: 6px;
+  color: var(--teal);
+  font-size: .87rem;
   font-weight: 650;
 }
-.label svg { width: 17px; height: 17px; color: #00786f }
+.label svg { width: 19px; height: 19px }
 .copy { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: 25px 28px; gap: 11px }
 h3 { font-size: clamp(1.35rem,1.8vw,1.62rem); line-height: 1.25; letter-spacing: -.038em }
-.copy p:not(.eyebrow), .school p, small { color: var(--text) }
-.links, .copy > .link { margin-top: auto; padding-top: 9px }
+.copy p, .school p { color: var(--text) }
+.links { margin-top: auto; padding-top: 9px }
 .link, footer a { gap: 8px; font-size: .96rem; font-weight: 650 }
 .link { color: var(--teal); padding-block: 4px }
 .link:hover { text-decoration: underline; text-underline-offset: 4px }
@@ -186,16 +147,9 @@ h3 { font-size: clamp(1.35rem,1.8vw,1.62rem); line-height: 1.25; letter-spacing:
 .year { margin-left: auto; background: var(--soft); padding: 7px 12px; border-radius: 6px }
 footer { margin-top: 72px; border-top: 1px solid var(--line); color: var(--text) }
 footer .wrap { justify-content: space-between; padding-block: 28px }
-dialog { padding: 0; width: min(92%, 580px); overflow: auto; max-height: 90dvh; color: var(--ink) }
-dialog::backdrop { background: #071626a8; backdrop-filter: blur(4px) }
-form button { position: absolute; right: 14px; top: 14px }
-.drawing { background-color: var(--sky); padding: 22px }
-.drawing img { width: 72%; margin: auto }
-body:has(dialog[open]) { overflow: hidden }
 @media (max-width: 960px) {
   .wrap { width: 91% }
   .cards { gap: 20px }
-  .hero { grid-template-columns: 49% 48% }
   .button { padding-inline: 16px; height: 47px; font-size: .95rem }
   .copy { padding: 22px }
 }
@@ -207,15 +161,11 @@ body:has(dialog[open]) { overflow: hidden }
   .brand img { width: 26px }
   nav { font-size: .87rem; gap: 16px }
   .theme { width: 34px; height: 34px }
-  .hero, .cards { grid-template-columns: 100% }
-  .hero { gap: 40px; padding-block: 48px 38px }
-  #about { background: linear-gradient(var(--bg), var(--sky)) }
-  #about::before { mask-image: linear-gradient(transparent 28%, #000 75%) }
+  .cards { grid-template-columns: 100% }
+  .hero { padding-block: 48px 38px }
   h1 { font-size: clamp(2.5rem, 11vw, 3.8rem); margin-block: 14px 18px }
   .bio { font-size: 1.04rem; max-width: none }
-  .actions { margin-top: 25px }
-  figure { margin-inline: 1% }
-  figcaption { left: 0; bottom: -6px }
+  .actions { margin-top: 25px; flex-wrap: wrap }
   .school { position: relative; display: block; padding: 22px }
   .school-icon { margin-bottom: 16px; width: 44px; height: 44px }
   .school-icon svg { width: 26px; height: 26px }
@@ -229,8 +179,6 @@ body:has(dialog[open]) { overflow: hidden }
   nav { gap: 12px; font-size: .79rem }
   .theme { width: 30px; height: 30px }
   .theme svg { width: 17px }
-  .label { font-size: .7rem; padding: 4px 8px; top: 10px; left: 10px }
-  .cover img { aspect-ratio: 2.1 }
   .button { font-size: .9rem; padding-inline: 14px; gap: 8px }
   .school p span { display: block; height: 0; overflow: hidden }
   .links { gap: 18px }
@@ -241,7 +189,6 @@ body:has(dialog[open]) { overflow: hidden }
   .actions, .links, nav, .bar { gap: 10px }
   .button { padding-inline: 10px; font-size: .84rem }
   .copy { padding: 17px }
-  figcaption { font-size: .54rem }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
